@@ -1,0 +1,13 @@
+# Local Python virtual environments
+.venv/
+venv/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Local environment variables and editor/OS files
+.env
+.DS_Store
+.vscode/
+.idea/
