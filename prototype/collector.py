@@ -10,10 +10,8 @@ from typing import Any
 
 import requests
 
-
 STATUS_URL = (
-    "https://toronto.publicbikesystem.net/customer/gbfs/v3.0/"
-    "station_status.json"
+    "https://toronto.publicbikesystem.net/customer/gbfs/v3.0/" "station_status.json"
 )
 INFORMATION_URL = (
     "https://toronto.publicbikesystem.net/customer/gbfs/v3.0/"
@@ -54,6 +52,19 @@ def fetch_stations(url: str) -> list[dict[str, Any]]:
     return stations
 
 
+# Normalizes station name locales
+def get_station_name(info):
+    names = info.get("name", [])
+
+    if isinstance(names, str):
+        return names
+
+    return next(
+        (name["text"] for name in names if name.get("language") == "en"),
+        names[0].get("text") if names else None,
+    )
+
+
 def build_rows(
     statuses: list[dict[str, Any]],
     station_information: list[dict[str, Any]],
@@ -61,8 +72,8 @@ def build_rows(
 ) -> list[dict[str, Any]]:
     """Join station status with metadata and flatten it for CSV storage."""
     captured_at = observed_at or datetime.now(timezone.utc)
-    captured_at_text = captured_at.astimezone(timezone.utc).isoformat().replace(
-        "+00:00", "Z"
+    captured_at_text = (
+        captured_at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
     )
     info_by_id = {
         str(station["station_id"]): station
@@ -78,7 +89,7 @@ def build_rows(
             {
                 "observed_at": captured_at_text,
                 "station_id": station_id,
-                "station_name": info.get("name"),
+                "station_name": get_station_name(info),
                 "lat": info.get("lat"),
                 "lon": info.get("lon"),
                 "capacity": info.get("capacity"),

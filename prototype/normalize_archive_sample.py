@@ -12,7 +12,7 @@ from typing import Any
 from collector import CSV_FIELDS, INFORMATION_URL, build_rows, fetch_stations
 from normalize_v2 import v2_status_to_v3
 
-EXTERNAL_DIR = Path(__file__).with_name("data") / "external"
+EXTERNAL_DIR = Path(__file__).resolve().parents[1] / "data" / "external"
 INT_FIELDS = [
     "num_bikes_available",
     "num_docks_available",

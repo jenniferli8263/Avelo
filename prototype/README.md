@@ -13,7 +13,10 @@ explores whether repeated snapshots are usable as a station-demand dataset.
 
 ## Setup
 
+From the repository root:
+
 ```sh
+cd prototype
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -28,10 +31,10 @@ python collector.py
 ```
 
 Each run appends a complete station snapshot. For useful hourly demand
-estimates, run it every 5 minutes. For example, with cron:
+estimates, run it every 5 minutes with `./run_collector.sh` or with cron:
 
 ```cron
-*/5 * * * * cd /absolute/path/to/Avelo && /absolute/path/to/Avelo/.venv/bin/python collector.py >> collector.log 2>&1
+*/5 * * * * cd /absolute/path/to/Avelo/prototype && .venv/bin/python collector.py >> collector.log 2>&1
 ```
 
 The output path defaults to `snapshots.csv` beside `collector.py`, so collection
@@ -55,6 +58,15 @@ Run all cells. The notebook reports:
 - estimated departures by hour of day
 - busiest stations by observed bike movement
 - a station-demand map
+
+The notebook compares current bike availability with observations 5, 7, 10,
+and 15 minutes later. From `prototype/`, download an optional historical
+sample to include the archive checks:
+
+```sh
+python ../scripts/download_archive_sample.py
+python normalize_archive_sample.py  # optional, for analysis in the snapshots.csv schema
+```
 
 ## Important limitation
 
