@@ -11,3 +11,8 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# Generated bike-share datasets
+/prototype/snapshots.csv
+/data/external/archive_sample.csv
+/data/external/normalized_archive_sample.csv

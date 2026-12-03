@@ -7,7 +7,8 @@ explores whether repeated snapshots are usable as a station-demand dataset.
 
 - `collector.py` fetches station status plus station metadata and appends one
   row per station to `snapshots.csv`.
-- `snapshots.csv` contains the observations collected so far.
+- `snapshots.csv` contains locally collected observations and is ignored by Git.
+- `snapshots_sample.csv` contains two snapshots for running the notebook after cloning.
 - `data_exploration.ipynb` checks coverage and missing values, estimates trips,
   and plots demand by hour and station.
 
@@ -43,13 +44,14 @@ it.
 
 ## Explore the data
 
-After collecting at least two snapshots, start Jupyter:
+Start Jupyter:
 
 ```sh
 jupyter lab data_exploration.ipynb
 ```
 
-Run all cells. The notebook reports:
+Run all cells. The notebook uses `snapshots.csv` when available and falls back
+to `snapshots_sample.csv`. It reports:
 
 - station observations and collection snapshots
 - estimated departures (the prototype's trip proxy)
