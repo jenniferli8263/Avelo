@@ -214,7 +214,6 @@ Walking uses straight-line distance × 1.3 at 1.3 m/s (same as `backend/app.py`)
 
 **Done in MP3:** calibration, the cutoff comparison, gradient boosting, the trip replay, finding where it fails, and longer trends plus station history (v2).
 
-**SE 490:**
 1. **Test on several periods** (train on days 1 to n, test on day n+1, repeat; later, other months). This gives error bars, so we can say whether v2's gain is real and stable.
 2. **Plug forest v2 into the app:** serve it from `backend/app.py` behind the same `/recommend` response, with the 80% cutoff, the lookup table as fallback, and `model_version` recorded with each forecast.
 3. **Choose the cutoff and the walk-vs-risk weight with riders:** "fewer options that almost always work, or more options that sometimes don't?" Then rerun the replay with their answers.
@@ -225,7 +224,7 @@ Walking uses straight-line distance × 1.3 at 1.3 m/s (same as `backend/app.py`)
 8. **Retrain on our own 5-minute data** once the collector has a season of it, and check whether short-term trends then matter more.
 9. **Try advanced models only if the steps above leave a clear gap:** a queueing model (Gast et al.), a sequence model if trends start to matter, a graph model if neighbour inputs help but the forest can't use them fully.
 
-**Proposed SE 491 success criterion:** on a later, unseen period of our own data, a calibrated model at a rider-chosen cutoff cuts failed "hard" bike trips by at least 40% compared with going to the nearest station that shows a bike (7.65% → 4.6% or lower in this replay), with no more than 30 seconds of extra walking on average.
+**In the future:** on a later, unseen period of our own data, a calibrated model at a rider-chosen cutoff cuts failed "hard" bike trips by at least 40% compared with going to the nearest station that shows a bike (7.65% → 4.6% or lower in this replay), with no more than 30 seconds of extra walking on average.
 
 ## 7. How to reproduce
 
