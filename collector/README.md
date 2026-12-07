@@ -1,11 +1,12 @@
-# Avelo GBFS ingestion — implementation starter
+# Avelo GBFS ingestion
 
-This is an **additive implementation**: it does not overwrite the existing `collector.py`. Put `collector_db.py`, `schema.sql`, `Dockerfile`, and `requirements.txt` in the root of your Avelo repository. Keep the repository's existing dependencies in `requirements.txt` if there are others.
+This directory contains the PostgreSQL-backed GBFS collector, database schema,
+dependencies, and Cloud Run container definition.
 
 ## 1. Create Neon PostgreSQL database
 
 1. Create a PostgreSQL project in the [Neon console](https://console.neon.tech/); choose a region near the future Google Cloud Run Job.
-2. Open **SQL Editor** and run the complete `schema.sql` file. This creates four tables: `stations`, `station_metadata_versions`, `collection_runs`, and `availability_snapshots`.
+2. Open **SQL Editor** and run the complete `collector/schema.sql` file. This creates four tables: `stations`, `station_metadata_versions`, `collection_runs`, and `availability_snapshots`.
 3. Click **Connect**, copy a PostgreSQL connection string with TLS (`sslmode=require`), and store it privately. The pooled string is fine for this short-lived collector; a direct connection is also fine for migrations.
 4. Do **not** paste real credentials into GitHub or commit a `.env` file. Note Neon's current Free plan has limited storage/compute; uncompressed JSONB snapshots may exceed it quickly.
 
@@ -16,8 +17,8 @@ From your Avelo repository:
 ```bash
 python -m venv .venv
 source .venv/bin/activate      # Windows PowerShell: .venv\\Scripts\\Activate.ps1
-pip install -r requirements.txt
-python collector_db.py --dry-run
+pip install -r collector/requirements.txt
+python collector/collector_db.py --dry-run
 ```
 
 This retrieves and validates both public GBFS feeds but does not write to the database.
@@ -26,7 +27,7 @@ Set the actual Neon connection string in an environment variable **locally** (ex
 
 ```bash
 export DATABASE_URL='postgresql://...<your private Neon connection string>...'
-python collector_db.py
+python collector/collector_db.py
 ```
 
 The job inserts at most one row per station per **five-minute UTC collection slot**. A second execution within the same slot is safely ignored. The exact collection time remains stored in `observed_at`.
@@ -49,11 +50,11 @@ The deployed Python code runs **inside Cloud Run Jobs**; Cloud Scheduler only tr
 1. Create a [Google Cloud](https://console.cloud.google.com/) project with billing enabled.
 2. Enable Cloud Run, Cloud Build, Artifact Registry, Cloud Scheduler, and Secret Manager APIs.
 3. Create a Google Cloud Secret Manager secret named `avelo-database-url` with your actual Neon connection string. Grant the Cloud Run **runtime service account** `Secret Manager Secret Accessor` permission for that secret.
-4. Install and authenticate the [gcloud CLI](https://cloud.google.com/sdk/docs/install). From the repository directory containing the Dockerfile, deploy from source:
+4. Install and authenticate the [gcloud CLI](https://cloud.google.com/sdk/docs/install). From the repository root, deploy the `collector` source directory:
 
 ```bash
 gcloud run jobs deploy avelo-gbfs-collector \
-  --source . \
+  --source collector \
   --region us-east1 \
   --tasks 1 \
   --max-retries 1 \
