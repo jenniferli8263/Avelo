@@ -231,7 +231,7 @@ Walking uses straight-line distance × 1.3 at 1.3 m/s (same as `backend/app.py`)
 From the repo root, with `.venv` activated:
 
 ```powershell
-pip install -r requirements.txt tzdata scikit-learn pandas matplotlib
+pip install -r collector/requirements.txt tzdata scikit-learn pandas matplotlib
 python scripts/fetch_archive_range.py --start 2025-07-07 --end 2025-07-21   # archive data, about 230 MB
 python scripts/export_neon.py                                               # needs DATABASE_URL; used for station locations
 python backend/build_table.py --input data/external/archive_range.csv --output data/external/forecast_table_check.json
