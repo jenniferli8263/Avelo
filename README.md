@@ -21,7 +21,7 @@ can choose a nearby station with an appropriate reliability trade-off.
   all Bike Share Toronto users.
 
 See [results/RESULTS.md](results/RESULTS.md) for the latest model evaluation and
-[research/user-survey](research/user-survey) for the survey evidence.
+[docs/research/user-survey](docs/research/user-survey) for the survey evidence.
 
 ## Repository map
 
@@ -32,7 +32,7 @@ See [results/RESULTS.md](results/RESULTS.md) for the latest model evaluation and
 | `prototype/` | Early collection and data-exploration work |
 | `scripts/` | Data checks, archive retrieval, export, and model training |
 | `results/` | Reproducible model summaries, tables, and figures |
-| `research/` | User research, peer critique evidence, and literature notes |
+| `docs/` | Meetings, architecture, presentation material, and research evidence |
 | `docs/` | Meeting records, architecture, mock-ups, and presentation support |
 | `collector/` | PostgreSQL collector, schema, dependencies, and Cloud Run image |
 | `docs/presentation/avelo-mp3.html` | Self-contained MP3 presentation |
@@ -71,7 +71,7 @@ documented in [results/RESULTS.md](results/RESULTS.md).
 ## Course evidence
 
 - Meetings: [docs/meetings](docs/meetings)
-- Peer critiques: [research/peer-critiques](research/peer-critiques)
+- Peer critiques: [docs/research/peer-critiques](docs/research/peer-critiques)
 - Mock-ups and screenshots: [docs/mockups](docs/mockups)
 - Presentation support: [docs/presentation](docs/presentation)
 
