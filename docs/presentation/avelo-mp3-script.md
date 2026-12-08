@@ -56,7 +56,7 @@ In general, we worked well together as a team. We met every Friday at 4 p.m. on 
 
 ### 14. Intellectual Property (Jennifer)
 
-We plan to document shared ownership, update the app licence, and confirm the archive’s terms before relying on it long term.
+All four team members jointly own Avelo’s original intellectual property. We verified that the station-status feed we used is covered by Toronto’s open-data licence, which allows reuse with attribution. The GitHub archive publishes no separate licence.
 
 ### 15. Lessons Learned and AI Usage (Ellie)
 
