@@ -46,19 +46,19 @@ Here’s the iPhone prototype we tested with live data. It uses the lookup table
 
 In our December third test near U of T, the closest station had a forecast of just 9 percent. Balanced picked Queen’s Park and Hoskin, a five-minute walk with a 90 percent chance. Most reliable sent us one minute farther, with a 99 percent chance.
 
-### 12. Peer Critiques: What We Did (Jennifer)
+### 12. Peer Critiques: What We Did (Anika)
 
 Three peer critiques shaped this milestone. We gathered rider feedback through the survey, tested the forecast on days it hadn’t seen, and designed a plan to archive older snapshots. We deferred mid-ride alerts to keep the scope manageable. We also kept multiple stations in scope because riders need to compare nearby options.
 
 ### 13. Project Organization and Teamwork (Jennifer)
 
-We worked well together this term. We met every Friday at 4 p.m. on Discord and used GitHub Projects to keep track of who was doing what. Having clear owners meant we could work on different parts of Avelo at the same time, and the Friday meetings gave us a chance to check how those pieces fit together before the demo. That worked well for us, and we’ll likely continue with the same team for our capstone project.
+In general, we worked well together as a team. We met every Friday at 4 p.m. on Discord and used GitHub Projects to keep track of who was doing what. Having clear owners meant we could work on different parts of Avelo at the same time, and the Friday meetings gave us a chance to check how those pieces fit together before the demo. That worked well for us, and we’ll likely continue with the same team for our capstone project.
 
 ### 14. Intellectual Property (Jennifer)
 
 We plan to document shared ownership, update the app licence, and confirm the archive’s terms before relying on it long term.
 
-### 15. Lessons Learned and AI Usage (Anika)
+### 15. Lessons Learned and AI Usage (Ellie)
 
 Claude helped us with scripts, implementation, and debugging. We checked its suggestions by running the code ourselves and testing forecasts on held-out data. We also learned to check the data early and set up alerts when collection fails.
 
