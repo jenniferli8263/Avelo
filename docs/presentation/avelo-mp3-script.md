@@ -1,82 +1,71 @@
 # Avelo MP3 presentation script
 
-**Run time:** About 5 minutes at a rehearsed pace. Use the slide titles as advance cues and read the paragraphs aloud.
+### 1. Avelo (Yasmin)
 
-| Time | Speaker | Slides in deck order |
-| --- | --- | --- |
-| 0:00–1:15 | Jennifer Li | 1–4 |
-| 1:15–2:30 | Ellie Liang | 5–7 |
-| 2:30–3:45 | Anika Sharma | 8–10 |
-| 3:45–5:00 | Yasmin Motahhary | 11–16 |
+Hi everyone, we’re Jennifer, Ellie, Yasmin, and Anika, and our project is called Avelo.
 
-## Jennifer Li · 0:00–1:15
+### 2. Recap (Yasmin)
 
-### 1. Avelo
+As a quick recap, Avelo aims to predict bike and dock availability at Bike Share Toronto stations several minutes into the future. Our goal is to help riders find a bike or an open dock when they arrive. In MP2, we built the data collection pipeline and explored how to make those predictions. For MP3, we focused on testing forecasting methods, building a working prototype, and getting feedback from riders.
 
-Hi everyone. We’re Jennifer, Ellie, Anika, and Yasmin. For MP3, we built and tested Avelo, an arrival-time forecast for Bike Share Toronto.
+### 3. What Riders Told Us (Yasmin)
 
-### 2. Recap
+A lot of people in our peer reviews said we needed to survey Bike Share Toronto riders. One person suggested posting in the torontobiking subreddit, so that’s where we shared the survey.
 
-Imagine the map shows one bike and you’re fifteen minutes away. During evening rush, there’s about a one-in-six chance the station will be empty when you get there. That’s the problem behind our Advanced Technology project. We measure an arrival-time forecast against the live count and show how it works in an iPhone app.
+We got 73 responses, including 71 from people who had used Bike Share Toronto. Of those riders, 86 percent said they’d found an empty station or a full dock at least sometimes. Sixty-two percent of riders rated short-term predictions four or five out of five for usefulness, and 70 percent worried the predictions might be inaccurate. Overall, the riders we heard from described the same problem we set out to solve. For Avelo to be useful, we need to make sure riders can rely on our forecasts when deciding where to go.
 
-### 3. MP3 Results — End to End
+### 4. MP3 Results: Data Storage at Scale (Yasmin)
 
-We use historical snapshots to estimate bike and dock availability five, ten, and fifteen minutes ahead. The backend combines those estimates with live counts and ranks the twelve nearest stations by walking time and the chance of finding the bike or dock you need.
+In MP2, we started collecting station data and storing it in Neon. At one snapshot every five minutes, that’s about 310,000 station records a day. Keeping every snapshot in Neon would put us up against the free-tier storage limit, but we still need that history to train and test our forecasts. Our plan is to keep a short window of recent data in Neon for live predictions and move older snapshots to Google Cloud Storage as compressed Parquet files. We’ll process those archived snapshots offline to calculate patterns like typical availability by time of day and use them to train and test our models. Before removing anything from Neon, we’ll check that the archived files open and contain the same number of records.
 
-### 4. MP3 Results — Data
+### 5. MP3 Results: End to End (Jennifer)
 
-Our collector stopped after two test runs, so we turned to a public archive. Counts changed at about 22 percent of stations between July snapshots, versus roughly 0.5 to 5 percent in our January sample. That’s why we started with July. Ellie, how did the forecast do?
+We used historical snapshots to build a lookup table for bike and dock availability five, ten, and fifteen minutes ahead. For example, the table tells us how often a station with one bike during evening rush still had a bike fifteen minutes later. The backend takes the current count from the live feed, looks up that probability, and ranks nearby stations by walking time and availability.
 
-## Ellie Liang · 1:15–2:30
+### 6. MP3 Results: Data (Jennifer)
 
-### 5. MP3 Results — Forecast vs Live Count
+We found a gap in our collector and used a public archive for the first experiments. About 22 percent of stations changed bike counts between July snapshots, compared with roughly half a percent to five percent in our January sample. That’s why we started with July.
 
-We trained on July seventh through seventeenth and tested on the next three days. The lookup table reduced Brier score, a measure of probability error, by 9 to 19 percent. At the prototype’s 50 percent cutoff, both methods consider the same stations. The forecast can change which one comes first.
+### 7. MP3 Results: Forecast vs Live Count (Ellie)
 
-### 6. MP3 Results — Does a Forecast Help Riders?
+We trained on July seventh through seventeenth and tested on the next three days. Compared with assuming the live count would stay the same, the lookup table reduced probability error by 9 to 19 percent. We measured this with the Brier score, where lower is better. At the prototype’s 50 percent cutoff, the forecast mainly changed which stations ranked first.
 
-We replayed 37,600 trips per mode using those same three test days and checked what was available when each simulated rider arrived. When the nearest station showed one or two bikes, our best forecast cut failures from 7.7 to 4 percent, for 23 extra seconds of walking. Across all bike trips, failures fell from 2.4 to 1.3 percent.
+### 8. MP3 Results: Does a Forecast Help Riders? (Ellie)
 
-### 7. MP3 Results — Which Forecast Works Best
+We also replayed 37,600 trips per mode and checked what each station actually had when the simulated rider arrived. When the nearest station showed one or two bikes, our best forecast cut failed pickups from 7.7 to 4 percent, for about 23 extra seconds of walking.
 
-In that low-bike case, boosted trees barely improved on the random forest. Adding station history brought the forest down from 4.9 to 4 percent at an 80 percent cutoff. That’s one summer weekend. Anika will show how we plan to collect enough data to test across seasons.
+### 9. MP3 Results: Which Forecast Works Best (Ellie)
 
-## Anika Sharma · 2:30–3:45
+Boosted trees performed about the same as the random forest. What helped was giving the forest each station’s own history. At an 80 percent cutoff, that brought failed pickups down from 4.9 to 4 percent in the same low-bike case. So far, that’s one summer weekend of test data.
 
-### 8. MP3 Results — Data Storage at Scale
+### 10. Prototype: Avelo on iPhone (Anika)
 
-At one snapshot every five minutes, we’d collect around 310,000 station records a day. We propose keeping a week of recent data in Neon for future live predictions. We’d export older snapshots as Parquet files in Google Cloud Storage, check that they’re readable and the row counts match, then remove the verified rows from Neon.
+Here’s the iPhone prototype we tested with live data. It uses the lookup table and shows the recommended station, how long it takes to walk there, the current count, and the chance on arrival. There’s also a dock mode, and stations with stale reports don’t get a forecast.
 
-### 9. Prototype — Avelo on iPhone
+### 11. Live Test near U of T (Anika)
 
-The current iPhone prototype uses the lookup table with the live feed. It shows the recommended station, walking time, current bike count, and arrival chance as twenty dots. Fastest, Balanced, and Most reliable let riders choose how much extra walking they’ll accept. If a station hasn’t reported, the app leaves the forecast blank.
+In our December third test near U of T, the closest station had a forecast of just 9 percent. Balanced picked Queen’s Park and Hoskin, a five-minute walk with a 90 percent chance. Most reliable sent us one minute farther, with a 99 percent chance.
 
-### 10. Live Test near U of T
+### 12. Peer Critiques: What We Did (Jennifer)
 
-In our December third test, the nearest station had a forecast of just 9 percent. Balanced picked Queen’s Park and Hoskin, a five-minute walk with a 90 percent chance. Most reliable sent us one minute farther to Huron and Harbord for 99 percent. Yasmin will take us through what riders told us about choices like these.
+Three peer critiques shaped this milestone. We gathered rider feedback through the survey, tested the forecast on days it hadn’t seen, and designed a plan to archive older snapshots. We deferred mid-ride alerts to keep the scope manageable. We also kept multiple stations in scope because riders need to compare nearby options.
 
-## Yasmin Motahhary · 3:45–5:00
+### 13. Project Organization and Teamwork (Jennifer)
 
-### 11. What Riders Told Us
+We worked well together this term. We met every Friday at 4 p.m. on Discord and used GitHub Projects to keep track of who was doing what. Having clear owners meant we could work on different parts of Avelo at the same time, and the Friday meetings gave us a chance to check how those pieces fit together before the demo. That worked well for us, and we’ll likely continue with the same team for our capstone project.
 
-Among the 54 riders we surveyed, 87 percent ran into empty stations or full docks at least sometimes. And 72 percent worried about accuracy. We’ll test what confidence level riders would act on.
+### 14. Intellectual Property (Jennifer)
 
-### 12. Peer Critiques — What We Did
+We plan to document shared ownership, update the app licence, and confirm the archive’s terms before relying on it long term.
 
-Our peers asked for rider input and forecast results. We responded with the survey, a Reddit discussion, and tests on held-out days.
+### 15. Lessons Learned and AI Usage (Anika)
 
-### 13. Project Organization and Teamwork
+Claude helped us with scripts, implementation, and debugging. We checked its suggestions by running the code ourselves and testing forecasts on held-out data. We also learned to check the data early and set up alerts when collection fails.
 
-We used Friday check-ins, GitHub Projects, and pull requests. Most of the build landed in two days, so next term we’ll meet twice a week.
+### 16. Carrying Avelo into SE 490 (Anika)
 
-### 14. Intellectual Property
+In SE 490, we’ll add alerts when collection stalls, test the forest with station history and weather across seasons, and get the app into riders’ hands through TestFlight. By SE 491, success means the forecast beats the live count on unseen data in every season and runs live in the app.
 
-We’ll update the app licence, document shared ownership, and confirm the archive’s terms. Integration with Bike Share Toronto is one possible path.
+### 17. Thank you! (Anika)
 
-### 15. Lessons Learned and AI Usage
-
-Claude helped with implementation and debugging. We ran the pipeline ourselves and checked results on held-out data.
-
-### 16. Carrying Avelo into SE 490
-
-Next we’ll add collector alerts, test a full year of data with weather, and get the app into riders’ hands through TestFlight. By SE 491, we want a live forecast that beats the live count on unseen data in every season. Thank you.
+Thank you!
